@@ -123,6 +123,26 @@ function Shell({ children }: { children: React.ReactNode }) {
     pressMV.set(1)
   }
 
+  const handleTouchStart = (_e: React.TouchEvent<HTMLDivElement>) => {
+    setHovered(true)
+    if (isIdle) pressMV.set(0.90)
+  }
+
+  const handleTouchEnd = () => {
+    setHovered(false)
+    pressMV.set(1)
+    rawX.set(0)
+    rawY.set(0)
+  }
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isIdle || !containerRef.current) return
+    const touch = e.touches[0]
+    const rect = containerRef.current.getBoundingClientRect()
+    rawX.set(touch.clientX - (rect.left + rect.width / 2))
+    rawY.set(touch.clientY - (rect.top + rect.height / 2))
+  }
+
   const transition = reducedMotion
     ? { duration: 0 }
     : { type: 'spring' as const, stiffness: SPRING_STIFFNESS, damping: SPRING_DAMPING }
@@ -155,6 +175,9 @@ function Shell({ children }: { children: React.ReactNode }) {
         onMouseMove={handleMouseMove}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchMove={handleTouchMove}
       >
         <motion.div
           style={{
