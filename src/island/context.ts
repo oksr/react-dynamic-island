@@ -1,15 +1,14 @@
 import { createContext, useContext } from 'react'
 import type { IslandState } from './presets'
 
+// --- Public context (consumers) ---
 export interface DynamicIslandContextValue {
   /** Current island state. */
   state: IslandState
   /** Trigger a state transition. */
   setState: (state: IslandState) => void
-  /** True while the Shell is hovered. Read this in useBehavior hooks to drive hover-based transitions. */
+  /** True while the Shell is hovered. Read in useBehavior hooks. */
   hovered: boolean
-  /** @internal — called only by Shell to sync pointer events into context. */
-  setHovered: (hovered: boolean) => void
 }
 
 export const DynamicIslandContext = createContext<DynamicIslandContextValue | null>(null)
@@ -17,5 +16,18 @@ export const DynamicIslandContext = createContext<DynamicIslandContextValue | nu
 export function useDynamicIsland() {
   const ctx = useContext(DynamicIslandContext)
   if (!ctx) throw new Error('useDynamicIsland must be used within DynamicIsland.Root')
+  return ctx
+}
+
+// --- Internal context (Shell only) ---
+interface DynamicIslandInternalContextValue {
+  setHovered: (hovered: boolean) => void
+}
+
+export const DynamicIslandInternalContext = createContext<DynamicIslandInternalContextValue | null>(null)
+
+export function useDynamicIslandInternal() {
+  const ctx = useContext(DynamicIslandInternalContext)
+  if (!ctx) throw new Error('useDynamicIslandInternal must be used within DynamicIsland.Root')
   return ctx
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useWillChange, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { DynamicIslandContext, useDynamicIsland } from './context'
+import { DynamicIslandContext, DynamicIslandInternalContext, useDynamicIsland, useDynamicIslandInternal } from './context'
 import { getPreset, type IslandState } from './presets'
 import { SPRING_STIFFNESS, SPRING_DAMPING } from './physics'
 import { useReducedMotion } from './useReducedMotion'
@@ -30,8 +30,10 @@ function Root({ state: controlledState, defaultState = 'idle', onStateChange, ch
   }
 
   return (
-    <DynamicIslandContext.Provider value={{ state, setState, hovered, setHovered }}>
-      {children}
+    <DynamicIslandContext.Provider value={{ state, setState, hovered }}>
+      <DynamicIslandInternalContext.Provider value={{ setHovered }}>
+        {children}
+      </DynamicIslandInternalContext.Provider>
     </DynamicIslandContext.Provider>
   )
 }
@@ -54,7 +56,8 @@ function Root({ state: controlledState, defaultState = 'idle', onStateChange, ch
  * </DynamicIsland.Root>
  */
 function Shell({ children }: { children: React.ReactNode }) {
-  const { state, setHovered } = useDynamicIsland()
+  const { state } = useDynamicIsland()
+  const { setHovered } = useDynamicIslandInternal()
   const reducedMotion = useReducedMotion()
   const willChange = useWillChange()
   const [clipPath, setClipPath] = useState<string>('none')
