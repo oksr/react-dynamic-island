@@ -153,12 +153,12 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
   }, [state])
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence mode="wait">
       {isMinimized ? (
         <motion.div
           key="minimized"
           variants={contentVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
           exit="exit"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 14px' }}
