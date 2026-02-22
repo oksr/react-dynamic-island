@@ -1,7 +1,7 @@
-import { useDynamicIsland, type IslandState } from '../island'
-import { ALL_STATES } from '../island/presets'
+import { useDynamicIsland } from '../island'
+import { getAllStates } from '../island/presets'
 
-const LABELS: Record<IslandState, string> = {
+const LABELS: Record<string, string> = {
   idle:         'Idle',
   callIncoming: 'Incoming',
   callExpanded: 'Expanded',
@@ -10,6 +10,7 @@ const LABELS: Record<IslandState, string> = {
 
 export default function DemoControls() {
   const { state, setState } = useDynamicIsland()
+  const states = getAllStates()
 
   return (
     <div
@@ -30,8 +31,7 @@ export default function DemoControls() {
         zIndex: 100,
       }}
     >
-
-      {ALL_STATES.map((s) => (
+      {states.map((s) => (
         <button
           key={s}
           onClick={() => setState(s)}
@@ -51,7 +51,7 @@ export default function DemoControls() {
             letterSpacing: '0.01em',
           }}
         >
-          {LABELS[s]}
+          {LABELS[s] ?? s}
         </button>
       ))}
     </div>

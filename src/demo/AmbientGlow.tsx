@@ -1,8 +1,8 @@
 import { motion } from 'motion/react'
-import { useDynamicIsland, type IslandState } from '../island'
+import { useDynamicIsland } from '../island'
 import { useReducedMotion } from '../island/useReducedMotion'
 
-const GLOW_OPACITY: Record<IslandState, { neutral: number; incoming: number; active: number }> = {
+const GLOW_OPACITY: Record<string, { neutral: number; incoming: number; active: number }> = {
   idle:         { neutral: 0.06, incoming: 0,    active: 0 },
   callIncoming: { neutral: 0,    incoming: 0.10, active: 0 },
   callActive:   { neutral: 0,    incoming: 0,    active: 0.08 },

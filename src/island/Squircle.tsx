@@ -1,14 +1,15 @@
 import { getSvgPath } from 'figma-squircle'
-import { ALL_STATES, PRESETS } from './presets'
+import { getAllStates, PRESETS } from './presets'
 
 export default function Squircle() {
+  const states = getAllStates()
   return (
     <svg
       style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}
       aria-hidden="true"
     >
       <defs>
-        {ALL_STATES.map((state) => {
+        {states.map((state) => {
           const { width, height, borderRadius } = PRESETS[state]
           const d = getSvgPath({
             width,

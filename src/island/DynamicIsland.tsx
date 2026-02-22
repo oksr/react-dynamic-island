@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useWillChange, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { DynamicIslandContext, useDynamicIsland } from './context'
-import { PRESETS, type IslandState } from './presets'
+import { getPreset, type IslandState } from './presets'
 import { SPRING_STIFFNESS, SPRING_DAMPING } from './physics'
 import { useReducedMotion } from './useReducedMotion'
 import Squircle from './Squircle'
@@ -87,7 +87,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     setClipPath('none')
   }, [state])
 
-  const preset = PRESETS[state]
+  const preset = getPreset(state)
 
   const handleMouseEnter = () => {
     setHovered(true)
