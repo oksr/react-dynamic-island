@@ -20,7 +20,7 @@ export default function App() {
 
   // Derive timer from state — starts when entering call UI, clears on exit
   useEffect(() => {
-    if (state === 'active' || state === 'expanded') {
+    if (state === 'callActive' || state === 'callExpanded') {
       setCallStartTime(prev => prev ?? Date.now())
     } else {
       setCallStartTime(null)
@@ -29,7 +29,7 @@ export default function App() {
 
   function handleAcceptCall() {
     prevStateRef.current = state
-    setState('expanded')
+    setState('callExpanded')
   }
 
   function handleHangup() {
@@ -53,10 +53,10 @@ export default function App() {
             <Idle />
           </DynamicIsland.Scene>
 
-          <DynamicIsland.Scene match={['incoming', 'active', 'expanded']}>
+          <DynamicIsland.Scene match={['callIncoming', 'callActive', 'callExpanded']}>
             <AnimatePresence mode="wait">
-              {state === 'incoming'
-                ? <IncomingCall key="incoming" onAccept={handleAcceptCall} onDecline={() => handleSetState('idle')} isReturning={prevStateRef.current === 'expanded' || prevStateRef.current === 'active'} />
+              {state === 'callIncoming'
+                ? <IncomingCall key="incoming" onAccept={handleAcceptCall} onDecline={() => handleSetState('idle')} isReturning={prevStateRef.current === 'callExpanded' || prevStateRef.current === 'callActive'} />
                 : <OnCall key="on-call" callStart={callStartTime} onHangup={handleHangup} />
               }
             </AnimatePresence>

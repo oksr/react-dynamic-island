@@ -16,4 +16,4 @@ export const PRESETS: Record<IslandState, IslandPreset> = {
   ...CALL_PRESETS,
 }
 
-export const ALL_STATES: IslandState[] = ['idle', 'incoming', 'expanded', 'active']
+export const ALL_STATES: IslandState[] = ['idle', 'callIncoming', 'callExpanded', 'callActive']

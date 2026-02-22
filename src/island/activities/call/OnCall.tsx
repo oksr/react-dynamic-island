@@ -145,7 +145,7 @@ interface OnCallProps {
 export default function OnCall({ callStart, onHangup }: OnCallProps) {
   const { state } = useDynamicIsland()
   const seconds = useCallTimer(callStart)
-  const isMinimized = state === 'active'
+  const isMinimized = state === 'callActive'
 
   return (
     <AnimatePresence mode="wait">

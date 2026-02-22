@@ -3,10 +3,10 @@ import { useDynamicIsland, type IslandState } from '../island'
 import { useReducedMotion } from '../island/useReducedMotion'
 
 const GLOW_OPACITY: Record<IslandState, { neutral: number; incoming: number; active: number }> = {
-  idle:     { neutral: 0.06, incoming: 0,    active: 0 },
-  incoming: { neutral: 0,    incoming: 0.10, active: 0 },
-  active:   { neutral: 0,    incoming: 0,    active: 0.08 },
-  expanded: { neutral: 0,    incoming: 0,    active: 0.07 },
+  idle:         { neutral: 0.06, incoming: 0,    active: 0 },
+  callIncoming: { neutral: 0,    incoming: 0.10, active: 0 },
+  callActive:   { neutral: 0,    incoming: 0,    active: 0.08 },
+  callExpanded: { neutral: 0,    incoming: 0,    active: 0.07 },
 }
 
 const glowStyle = {

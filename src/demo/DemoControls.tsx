@@ -2,10 +2,10 @@ import { useDynamicIsland, type IslandState } from '../island'
 import { ALL_STATES } from '../island/presets'
 
 const LABELS: Record<IslandState, string> = {
-  idle:     'Idle',
-  incoming: 'Incoming',
-  expanded: 'Expanded',
-  active:   'Active',
+  idle:         'Idle',
+  callIncoming: 'Incoming',
+  callExpanded: 'Expanded',
+  callActive:   'Active',
 }
 
 export default function DemoControls() {

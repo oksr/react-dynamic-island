@@ -19,6 +19,6 @@ export function useCallBehavior() {
 
   // Expand pill on hover
   useEffect(() => {
-    if (state === 'active' && hovered) setState('expanded')
+    if (state === 'callActive' && hovered) setState('callExpanded')
   }, [state, hovered, setState])
 }
