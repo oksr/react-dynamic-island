@@ -1,10 +1,5 @@
 import { motion } from 'motion/react'
-
-const variants = {
-  hidden: { opacity: 0, filter: 'blur(4px)' },
-  visible: { opacity: 1, filter: 'blur(0px)', transition: { delay: 0.15, duration: 0.2 } },
-  exit: { opacity: 0, filter: 'blur(4px)', transition: { duration: 0.08 } },
-}
+import { contentVariants } from '../../animations'
 
 function PhoneDecline() {
   return (
@@ -65,7 +60,7 @@ export default function IncomingCall({ onAccept, onDecline, isReturning = false 
 
       {/* Buttons — own fading wrapper */}
       <motion.div
-        variants={variants}
+        variants={contentVariants}
         initial="hidden"
         animate="visible"
         exit="exit"

@@ -2,12 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useDynamicIsland } from '../../context'
 import Equalizer from './Equalizer'
-
-const variants = {
-  hidden: { opacity: 0, filter: 'blur(4px)' },
-  visible: { opacity: 1, filter: 'blur(0px)', transition: { delay: 0.15, duration: 0.2 } },
-  exit: { opacity: 0, filter: 'blur(4px)', transition: { duration: 0.08 } },
-}
+import { contentVariants } from '../../animations'
 
 const btnSpring = { type: 'spring' as const, stiffness: 500, damping: 22 }
 
@@ -152,7 +147,7 @@ export default function OnCall({ callStart, onHangup }: OnCallProps) {
       {isMinimized ? (
         <motion.div
           key="minimized"
-          variants={variants}
+          variants={contentVariants}
           initial="hidden"
           animate="visible"
           exit="exit"
@@ -167,7 +162,7 @@ export default function OnCall({ callStart, onHangup }: OnCallProps) {
       ) : (
     <motion.div
           key="expanded"
-          variants={variants}
+          variants={contentVariants}
           initial={false}
           animate="visible"
           exit="exit"
@@ -193,13 +188,13 @@ export default function OnCall({ callStart, onHangup }: OnCallProps) {
               />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                 <motion.span layoutId="caller-name" style={{ fontSize: 16, fontWeight: 600, color: '#fff', lineHeight: 1 }}>Grace Burgess</motion.span>
-                <motion.div variants={variants} initial="hidden" animate="visible" exit="exit">
+                <motion.div variants={contentVariants} initial="hidden" animate="visible" exit="exit">
                   <AnimatedTime seconds={seconds} style={{ fontSize: 13, color: '#4ade80', lineHeight: 1 }} />
                 </motion.div>
               </div>
             </div>
             <motion.button
-              variants={variants}
+              variants={contentVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
@@ -215,7 +210,7 @@ export default function OnCall({ callStart, onHangup }: OnCallProps) {
 
           {/* Bottom row: 5 action buttons */}
           <motion.div
-            variants={variants}
+            variants={contentVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
