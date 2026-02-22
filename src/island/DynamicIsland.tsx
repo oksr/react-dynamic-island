@@ -160,7 +160,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             borderRadius: 'inherit',
             backgroundColor: '#000',
             overflow: 'hidden',
-            cursor: 'pointer',
+            cursor: isIdle ? 'pointer' : 'default',
             willChange,
             display: 'flex',
             alignItems: 'center',
