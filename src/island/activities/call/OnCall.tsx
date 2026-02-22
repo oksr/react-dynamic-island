@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDynamicIsland } from '../../context'
 import Equalizer from './Equalizer'
 import { contentVariants } from '../../animations'
@@ -143,6 +143,14 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
   const { state } = useDynamicIsland()
   const seconds = useCallTimer(callStart)
   const isMinimized = state === 'callActive'
+  const firstBtnRef = useRef<HTMLButtonElement>(null)
+
+  // Move focus to the Info button when expanding so keyboard/AT users land somewhere useful
+  useEffect(() => {
+    if (state === 'callExpanded' && firstBtnRef.current) {
+      firstBtnRef.current.focus()
+    }
+  }, [state])
 
   return (
     <AnimatePresence mode="wait">
@@ -196,6 +204,7 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
               </div>
             </div>
             <motion.button
+              ref={firstBtnRef}
               variants={contentVariants}
               initial="hidden"
               animate="visible"

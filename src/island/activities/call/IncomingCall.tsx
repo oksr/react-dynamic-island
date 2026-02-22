@@ -85,7 +85,7 @@ export default function IncomingCall({ callerName, callerAvatar, onAccept, onDec
             justifyContent: 'center',
             flexShrink: 0,
           }}
-          aria-label="Decline call"
+          aria-label={`Decline call from ${callerName}`}
         >
           <PhoneDecline />
         </motion.button>
@@ -106,7 +106,7 @@ export default function IncomingCall({ callerName, callerAvatar, onAccept, onDec
             justifyContent: 'center',
             flexShrink: 0,
           }}
-          aria-label="Accept call"
+          aria-label={`Accept call from ${callerName}`}
         >
           <motion.div
             animate={{ rotate: [0, -18, 18, -14, 14, -8, 8, 0] }}

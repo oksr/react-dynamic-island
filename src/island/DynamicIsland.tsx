@@ -64,6 +64,18 @@ function Shell({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const isIdle = state === 'idle'
 
+  // Accessibility: announce state changes to screen readers
+  const [announcement, setAnnouncement] = useState('')
+  useEffect(() => {
+    const messages: Record<string, string> = {
+      callIncoming: 'Incoming call',
+      callActive:   'Call connected',
+      callExpanded: 'Call controls expanded',
+      idle:         '',
+    }
+    setAnnouncement(messages[state] ?? '')
+  }, [state])
+
   // Magnetic stretch (idle only)
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
@@ -150,9 +162,29 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Squircle />
+      <span
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          padding: 0,
+          margin: -1,
+          overflow: 'hidden',
+          clip: 'rect(0,0,0,0)',
+          whiteSpace: 'nowrap',
+          border: 0,
+        }}
+      >
+        {announcement}
+      </span>
       <motion.div
         ref={containerRef}
         layout
+        role="region"
+        aria-label="Dynamic Island"
         style={{
           position: 'fixed',
           top: 16,
