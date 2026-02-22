@@ -13,6 +13,11 @@ function CallBehavior() {
   return null
 }
 
+const DEMO_CALLER = {
+  name: 'Grace Burgess',
+  avatar: 'https://i.pravatar.cc/150?img=20',
+}
+
 export default function App() {
   const [state, setState] = useState<IslandState>('idle')
   const [callStartTime, setCallStartTime] = useState<number | null>(null)
@@ -56,8 +61,8 @@ export default function App() {
           <DynamicIsland.Scene match={['callIncoming', 'callActive', 'callExpanded']}>
             <AnimatePresence mode="wait">
               {state === 'callIncoming'
-                ? <IncomingCall key="incoming" onAccept={handleAcceptCall} onDecline={() => handleSetState('idle')} isReturning={prevStateRef.current === 'callExpanded' || prevStateRef.current === 'callActive'} />
-                : <OnCall key="on-call" callStart={callStartTime} onHangup={handleHangup} />
+                ? <IncomingCall key="incoming" callerName={DEMO_CALLER.name} callerAvatar={DEMO_CALLER.avatar} onAccept={handleAcceptCall} onDecline={() => handleSetState('idle')} isReturning={prevStateRef.current === 'callExpanded' || prevStateRef.current === 'callActive'} />
+                : <OnCall key="on-call" callerName={DEMO_CALLER.name} callerAvatar={DEMO_CALLER.avatar} callStart={callStartTime} onHangup={handleHangup} />
               }
             </AnimatePresence>
           </DynamicIsland.Scene>

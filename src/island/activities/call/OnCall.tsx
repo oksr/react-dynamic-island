@@ -133,11 +133,13 @@ const circleBtn: React.CSSProperties = {
 }
 
 interface OnCallProps {
+  callerName: string
+  callerAvatar: string
   callStart: number | null
   onHangup: () => void
 }
 
-export default function OnCall({ callStart, onHangup }: OnCallProps) {
+export default function OnCall({ callerName, callerAvatar, callStart, onHangup }: OnCallProps) {
   const { state } = useDynamicIsland()
   const seconds = useCallTimer(callStart)
   const isMinimized = state === 'callActive'
@@ -182,12 +184,12 @@ export default function OnCall({ callStart, onHangup }: OnCallProps) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <motion.img
                 layoutId="avatar"
-                src="https://i.pravatar.cc/150?img=20"
-                alt="Grace Burgess"
+                src={callerAvatar}
+                alt={callerName}
                 style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
               />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <motion.span layoutId="caller-name" style={{ fontSize: 16, fontWeight: 600, color: '#fff', lineHeight: 1 }}>Grace Burgess</motion.span>
+                <motion.span layoutId="caller-name" style={{ fontSize: 16, fontWeight: 600, color: '#fff', lineHeight: 1 }}>{callerName}</motion.span>
                 <motion.div variants={contentVariants} initial="hidden" animate="visible" exit="exit">
                   <AnimatedTime seconds={seconds} style={{ fontSize: 13, color: '#4ade80', lineHeight: 1 }} />
                 </motion.div>

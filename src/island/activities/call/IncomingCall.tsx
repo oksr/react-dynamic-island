@@ -18,12 +18,14 @@ function PhoneAccept() {
 }
 
 interface IncomingCallProps {
+  callerName: string
+  callerAvatar: string
   onAccept: () => void
   onDecline: () => void
   isReturning?: boolean
 }
 
-export default function IncomingCall({ onAccept, onDecline, isReturning = false }: IncomingCallProps) {
+export default function IncomingCall({ callerName, callerAvatar, onAccept, onDecline, isReturning = false }: IncomingCallProps) {
   const fadeIn = isReturning ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.2, delay: 0.15 } }
 
   return (
@@ -38,8 +40,8 @@ export default function IncomingCall({ onAccept, onDecline, isReturning = false 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <motion.img
           layoutId="avatar"
-          src="https://i.pravatar.cc/150?img=20"
-          alt="Grace Burgess"
+          src={callerAvatar}
+          alt={callerName}
           {...fadeIn}
           style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
         />
@@ -54,7 +56,7 @@ export default function IncomingCall({ onAccept, onDecline, isReturning = false 
             layoutId="caller-name"
             {...fadeIn}
             style={{ fontSize: 16, color: '#fff', fontWeight: 600, lineHeight: 1.3 }}
-          >Grace Burgess</motion.span>
+          >{callerName}</motion.span>
         </div>
       </div>
 
