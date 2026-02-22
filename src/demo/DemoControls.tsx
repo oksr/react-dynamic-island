@@ -1,0 +1,59 @@
+import { useDynamicIsland, type IslandState } from '../island'
+import { ALL_STATES } from '../island/presets'
+
+const LABELS: Record<IslandState, string> = {
+  idle:     'Idle',
+  incoming: 'Incoming',
+  expanded: 'Expanded',
+  active:   'Active',
+}
+
+export default function DemoControls() {
+  const { state, setState } = useDynamicIsland()
+
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        bottom: 40,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        display: 'flex',
+        gap: 4,
+        justifyContent: 'center',
+        padding: '6px 8px',
+        borderRadius: 999,
+        background: 'var(--control-bg)',
+        border: '1px solid var(--control-border)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        zIndex: 100,
+      }}
+    >
+
+      {ALL_STATES.map((s) => (
+        <button
+          key={s}
+          onClick={() => setState(s)}
+          style={{
+            padding: '7px 14px',
+            borderRadius: 999,
+            border: 'none',
+            backgroundColor: state === s ? 'var(--control-active-bg)' : 'transparent',
+            color: state === s ? 'var(--control-active-fg)' : 'var(--control-muted-fg)',
+            fontSize: 13,
+            fontWeight: 500,
+            cursor: 'pointer',
+            minHeight: 34,
+            whiteSpace: 'nowrap',
+            transition: 'background-color 0.2s ease, color 0.2s ease',
+            fontFamily: 'inherit',
+            letterSpacing: '0.01em',
+          }}
+        >
+          {LABELS[s]}
+        </button>
+      ))}
+    </div>
+  )
+}

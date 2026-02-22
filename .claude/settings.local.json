@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx skills:*)",
+      "WebFetch(domain:cho.sh)",
+      "mcp__octocode__githubViewRepoStructure",
+      "mcp__octocode__githubGetFileContent",
+      "mcp__octocode__localViewStructure",
+      "Bash(bun add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "mcp__octocode__localFindFiles",
+      "Bash(bun test:*)",
+      "Bash(bunx vitest:*)"
+    ]
+  }
+}
