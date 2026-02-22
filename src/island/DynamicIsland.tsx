@@ -85,9 +85,12 @@ function Shell({ children }: { children: React.ReactNode }) {
     }
   }, [isIdle, rawX, rawY, pressMV])
 
-  // Reset clip path on any state change
+  // Apply target squircle immediately on state change.
+  // Prevents the blank-frame where clip was 'none' before animation starts.
+  // During growing transitions: no premature clipping (shell grows into the larger clip).
+  // During shrinking transitions: clips to smaller size at start (acceptable trade-off).
   useEffect(() => {
-    setClipPath('none')
+    setClipPath(`url(#squircle-${state})`)
   }, [state])
 
   const preset = getPreset(state)
