@@ -97,12 +97,10 @@ function Shell({ children }: { children: React.ReactNode }) {
     }
   }, [isIdle, rawX, rawY, pressMV])
 
-  // Apply target squircle immediately on state change.
-  // Prevents the blank-frame where clip was 'none' before animation starts.
-  // During growing transitions: no premature clipping (shell grows into the larger clip).
-  // During shrinking transitions: clips to smaller size at start (acceptable trade-off).
+  // Clear clip during transition — squircle is re-applied once animation settles.
+  // The pill's own borderRadius provides the visible shape during the spring.
   useEffect(() => {
-    setClipPath(`url(#squircle-${state})`)
+    setClipPath('none')
   }, [state])
 
   const preset = getPreset(state)
