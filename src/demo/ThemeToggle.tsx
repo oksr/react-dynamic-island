@@ -1,8 +1,10 @@
 import { useState } from 'react'
 
 function getEffectiveTheme(): 'dark' | 'light' {
+  if (typeof document === 'undefined') return 'dark'
   const attr = document.documentElement.getAttribute('data-theme')
   if (attr === 'dark' || attr === 'light') return attr
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'dark'
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
