@@ -4,8 +4,8 @@ import { useDynamicIsland } from '../../context'
 /**
  * Defines the call activity's hover behavior.
  *
- * - Hovering the `active` pill expands it to `expanded`.
- * - Leaving the `expanded` panel auto-minimizes back to `active` after 800ms.
+ * - Hovering the `callActive` pill expands it to `callExpanded`.
+ * - Leaving the `callExpanded` panel auto-minimizes back to `callActive` after 800ms.
  *
  * Render this as a null component inside DynamicIsland.Root so it has context
  * access and is mounted only while the call flow is relevant:
@@ -20,5 +20,12 @@ export function useCallBehavior() {
   // Expand pill on hover
   useEffect(() => {
     if (state === 'callActive' && hovered) setState('callExpanded')
+  }, [state, hovered, setState])
+
+  // Auto-minimize: leaving callExpanded collapses back to callActive after 800ms
+  useEffect(() => {
+    if (state !== 'callExpanded' || hovered) return
+    const id = setTimeout(() => setState('callActive'), 800)
+    return () => clearTimeout(id)
   }, [state, hovered, setState])
 }
