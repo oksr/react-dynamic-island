@@ -40,6 +40,7 @@ export default function IncomingCall({ callerName, callerAvatar, onAccept, onDec
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <motion.img
           layoutId="avatar"
+          layout="position"
           src={callerAvatar}
           alt={callerName}
           {...fadeIn}
@@ -54,6 +55,7 @@ export default function IncomingCall({ callerName, callerAvatar, onAccept, onDec
           >mobile</motion.span>
           <motion.span
             layoutId="caller-name"
+            layout="position"
             {...fadeIn}
             style={{ fontSize: 16, color: '#fff', fontWeight: 600, lineHeight: 1.3 }}
           >{callerName}</motion.span>

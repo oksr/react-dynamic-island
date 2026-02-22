@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import { AnimatePresence } from 'motion/react'
 import { DynamicIsland } from './island'
 import type { IslandState } from './island'
 import Idle from './island/content/Idle'
-import { IncomingCall, OnCall, useCallBehavior } from './island/activities/call'
+import { OnCall, IncomingCall, useCallBehavior } from './island/activities/call'
+import { AnimatePresence } from 'motion/react'
 import DemoControls from './demo/DemoControls'
 import AmbientGlow from './demo/AmbientGlow'
 import ThemeToggle from './demo/ThemeToggle'
@@ -60,10 +60,24 @@ export default function App() {
 
           <DynamicIsland.Scene match={['callIncoming', 'callActive', 'callExpanded']}>
             <AnimatePresence mode="wait">
-              {state === 'callIncoming'
-                ? <IncomingCall key="incoming" callerName={DEMO_CALLER.name} callerAvatar={DEMO_CALLER.avatar} onAccept={handleAcceptCall} onDecline={() => handleSetState('idle')} isReturning={prevStateRef.current === 'callExpanded' || prevStateRef.current === 'callActive'} />
-                : <OnCall key="on-call" callerName={DEMO_CALLER.name} callerAvatar={DEMO_CALLER.avatar} callStart={callStartTime} onHangup={handleHangup} />
-              }
+              {state === 'callIncoming' ? (
+                <IncomingCall
+                  key="incoming"
+                  callerName={DEMO_CALLER.name}
+                  callerAvatar={DEMO_CALLER.avatar}
+                  onAccept={handleAcceptCall}
+                  onDecline={() => handleSetState('idle')}
+                  isReturning={prevStateRef.current === 'callExpanded' || prevStateRef.current === 'callActive'}
+                />
+              ) : (
+                <OnCall
+                  key="oncall"
+                  callerName={DEMO_CALLER.name}
+                  callerAvatar={DEMO_CALLER.avatar}
+                  callStart={callStartTime}
+                  onHangup={handleHangup}
+                />
+              )}
             </AnimatePresence>
           </DynamicIsland.Scene>
 

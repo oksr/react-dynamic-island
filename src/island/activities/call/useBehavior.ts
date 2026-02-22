@@ -22,10 +22,4 @@ export function useCallBehavior() {
     if (state === 'callActive' && hovered) setState('callExpanded')
   }, [state, hovered, setState])
 
-  // Auto-minimize: leaving callExpanded collapses back to callActive after 800ms
-  useEffect(() => {
-    if (state !== 'callExpanded' || hovered) return
-    const id = setTimeout(() => setState('callActive'), 800)
-    return () => clearTimeout(id)
-  }, [state, hovered, setState])
 }

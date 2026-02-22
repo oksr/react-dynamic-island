@@ -144,6 +144,11 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
   const seconds = useCallTimer(callStart)
   const isMinimized = state === 'callActive'
   const firstBtnRef = useRef<HTMLButtonElement>(null)
+  const isFirstMountRef = useRef(true)
+
+  useEffect(() => {
+    isFirstMountRef.current = false
+  }, [])
 
   // Move focus to the Info button when expanding so keyboard/AT users land somewhere useful
   useEffect(() => {
@@ -158,7 +163,7 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
         <motion.div
           key="minimized"
           variants={contentVariants}
-          initial="hidden"
+          initial={isFirstMountRef.current ? false : 'hidden'}
           animate="visible"
           exit="exit"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 14px' }}
@@ -192,12 +197,13 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <motion.img
                 layoutId="avatar"
+                layout="position"
                 src={callerAvatar}
                 alt={callerName}
                 style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
               />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <motion.span layoutId="caller-name" style={{ fontSize: 16, fontWeight: 600, color: '#fff', lineHeight: 1 }}>{callerName}</motion.span>
+                <motion.span layoutId="caller-name" layout="position" style={{ fontSize: 16, fontWeight: 600, color: '#fff', lineHeight: 1 }}>{callerName}</motion.span>
                 <motion.div variants={contentVariants} initial="hidden" animate="visible" exit="exit">
                   <AnimatedTime seconds={seconds} style={{ fontSize: 13, color: '#4ade80', lineHeight: 1 }} />
                 </motion.div>
