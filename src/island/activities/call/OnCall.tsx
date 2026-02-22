@@ -144,11 +144,6 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
   const seconds = useCallTimer(callStart)
   const isMinimized = state === 'callActive'
   const firstBtnRef = useRef<HTMLButtonElement>(null)
-  const isFirstMountRef = useRef(true)
-
-  useEffect(() => {
-    isFirstMountRef.current = false
-  }, [])
 
   // Move focus to the Info button when expanding so keyboard/AT users land somewhere useful
   useEffect(() => {
@@ -158,12 +153,12 @@ export default function OnCall({ callerName, callerAvatar, callStart, onHangup }
   }, [state])
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       {isMinimized ? (
         <motion.div
           key="minimized"
           variants={contentVariants}
-          initial={isFirstMountRef.current ? false : 'hidden'}
+          initial="hidden"
           animate="visible"
           exit="exit"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 14px' }}
