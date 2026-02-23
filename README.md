@@ -5,6 +5,9 @@ A React implementation of Apple's Dynamic Island — an animated pill that morph
 [Live Demo →](https://your-demo-url.com)
 
 <!-- demo.gif or demo.mp4 -->
+![Demo of Dynamic Island in action](public/demo.gif)
+ Animation here is 50FPS
+
 
 > **Work in progress.** This is a personal exploration, not a production-ready library. Expect rough edges.
 
