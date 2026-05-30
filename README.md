@@ -4,9 +4,11 @@ A React implementation of Apple's Dynamic Island — an animated pill that morph
 
 [Live Demo →](https://your-demo-url.com)
 
-<!-- demo.gif or demo.mp4 -->
-![Demo of Dynamic Island in action](public/demo.gif)
- Animation here is 50FPS
+<div align="center">
+  <video src="https://github.com/oksr/react-dynamic-island/raw/main/public/island-demo.mp4" autoplay loop muted playsinline width="600">
+    <img src="https://github.com/oksr/react-dynamic-island/raw/main/public/island-demo.gif" width="600" alt="Demo of Dynamic Island in action" />
+  </video>
+</div>
 
 
 > **Work in progress.** This is a personal exploration, not a production-ready library. Expect rough edges.
