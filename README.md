@@ -5,7 +5,7 @@ A React implementation of Apple's Dynamic Island — an animated pill that morph
 [Live Demo →](https://your-demo-url.com)
 
 <div align="center">
-  <video src="https://github.com/oksr/react-dynamic-island/raw/main/public/island-demo.mp4" autoplay loop muted playsinline width="600">
+  <video src="https://github.com/user-attachments/assets/b808df3c-0d71-44b4-95fe-6be237172208" autoplay loop muted playsinline width="600">
     <img src="https://github.com/oksr/react-dynamic-island/raw/main/public/island-demo.gif" width="600" alt="Demo of Dynamic Island in action" />
   </video>
 </div>
